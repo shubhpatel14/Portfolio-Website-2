@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio 2026 — Tirth Prajapati</title>
-  <meta name="description" content="Portfolio 2026 by Tirth Prajapati — Graphic Design, Illustration, Motion, and UI/UX.">
+  <meta name="description" content="Interactive retro desktop portfolio (2026) by Tirth Prajapati (tirthfilms) — photography, video editing, motion design, and mixed-media collage.">
   <meta name="theme-color" content="#2894E2">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M4 0h19c3 0 5 2 7 5l2 3h28c2.2 0 4 1.8 4 4v36c0 2.2-1.8 4-4 4H4c-2.2 0-4-1.8-4-4V4c0-2.2 1.8-4 4-4z' fill='%231B75E8'/%3E%3Crect y='10' width='64' height='42' rx='6' fill='%232896FF'/%3E%3C/svg%3E">
 
@@ -14,15 +14,85 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-home is-entering">
-  <main class="bliss-desktop" aria-label="Tirth Prajapati Portfolio 2026 Desktop">
-    <!-- Full-bleed Halftone Bliss Background -->
-    <div class="bliss-bg" aria-hidden="true"></div>
+  <main class="bliss-desktop" aria-label="Tirth Prajapati Portfolio 2026 Interactive Desktop">
+    <!-- Animated Halftone Bliss Background & Parallax Layers -->
+    <div class="bliss-scene" aria-hidden="true">
+      <div class="bliss-bg" id="blissBg"></div>
+      <div class="bliss-clouds" id="blissClouds">
+        <span class="cloud-puff cloud-puff--1"></span>
+        <span class="cloud-puff cloud-puff--2"></span>
+        <span class="cloud-puff cloud-puff--3"></span>
+      </div>
+      <div class="bliss-hills-sheen" id="blissHills"></div>
+    </div>
 
-    <!-- Central Collage Hero Stage -->
+    <!-- Subtle Retro Desktop Top Bar (Clock, Date & Optional Lo-Fi Player) -->
+    <header class="desktop-topbar" aria-label="Desktop status bar">
+      <div class="topbar-pill topbar-pill--brand">
+        <span class="topbar-dot" aria-hidden="true"></span>
+        <span>tirthOS · 2026</span>
+      </div>
+
+      <div class="topbar-right">
+        <button
+          type="button"
+          class="topbar-pill topbar-music"
+          id="musicToggle"
+          aria-pressed="false"
+          data-cursor="interactive"
+          aria-label="Toggle ambient lo-fi music"
+        >
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="music-label">Music: OFF</span>
+        </button>
+
+        <div class="topbar-pill topbar-clock" id="desktopClock" aria-live="off">
+          <span id="clockDate">Sun, Dec 20</span>
+          <span class="clock-sep" aria-hidden="true">·</span>
+          <time id="clockTime">8:25 PM</time>
+        </div>
+      </div>
+    </header>
+
+    <!-- Small Welcome Sticky Note -->
+    <aside class="desktop-sticky" id="welcomeSticky" aria-label="Welcome note">
+      <span class="desktop-sticky__tape" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="desktop-sticky__close"
+        id="closeSticky"
+        data-cursor="interactive"
+        aria-label="Dismiss welcome note"
+      >×</button>
+      <p class="desktop-sticky__title">Welcome!</p>
+      <p class="desktop-sticky__body">
+        Click <strong>About Me</strong>, <strong>Photos</strong>, or <strong>Videos</strong> in the dock below to open &amp; drag windows.
+      </p>
+    </aside>
+
+    <!-- Minimal Desktop Notification Toast (Initial Load) -->
+    <div class="desktop-toast" id="desktopToast" role="status" aria-live="polite">
+      <img src="assets/finder.png" alt="" class="desktop-toast__icon" width="28" height="28">
+      <div class="desktop-toast__text">
+        <strong>Finder</strong>
+        <span>Desktop ready — explore Tirth’s 2026 folders.</span>
+      </div>
+      <button
+        type="button"
+        class="desktop-toast__close"
+        id="closeToast"
+        data-cursor="interactive"
+        aria-label="Close notification"
+      >×</button>
+    </div>
+
+    <!-- Central Collage Hero Stage (90%+ Original Design Preserved) -->
     <section class="collage-hero" aria-label="Portfolio 2026 — Tirth Prajapati">
-      <div class="hero-lockup">
+      <div class="hero-lockup" id="heroLockup">
         <!-- Hand-drawn Royal Blue Starburst behind 'o r' -->
-        <svg class="hero-starburst" viewBox="0 0 340 340" aria-hidden="true" focusable="false">
+        <svg class="hero-starburst" id="heroStarburst" viewBox="0 0 340 340" aria-hidden="true" focusable="false">
           <path
             d="M156,142
                L104,28 C100,18 114,12 120,24 L164,132
@@ -42,71 +112,90 @@
           />
         </svg>
 
-        <!-- Cut-Out Ransom/Collage "Portfolio" Wordmark -->
+        <!-- Cut-Out Ransom/Collage "Portfolio" Wordmark with Individual Interactive Letters -->
         <h1 class="sr-only">Portfolio</h1>
         <svg class="hero-portfolio-svg" viewBox="0 0 980 265" role="img" aria-label="Portfolio cut-out collage lettering">
           <!-- Torn / angular black paper backing silhouette -->
           <path
+            class="hero-backing"
             d="M16,44 L176,34 L182,22 L286,26 L300,34 L366,30 L372,18 L434,14 L446,22 L472,18 L480,10 L558,6 L576,20 L612,18 L630,4 L688,4 L708,16 L760,12 L846,4 L922,22 L958,108 L930,192 L826,214 L742,196 L652,198 L586,208 L510,202 L442,208 L368,200 L294,210 L212,216 L180,202 L154,224 L18,228 L8,136 Z"
             fill="#0A0A0A"
           />
 
-          <!-- P (Wide chunky pastel pink sans-serif) -->
-          <path
-            d="M34,54 H122 C164,54 186,74 186,104 C186,134 162,154 120,154 H84 V206 H34 Z
-               M84,90 V120 H116 C131,120 139,114 139,105 C139,95 131,90 116,90 Z"
-            fill="#FF8FE4"
-            fill-rule="evenodd"
-          />
-
-          <!-- o (Scalloped coral-red flower-cloud ring) -->
-          <g transform="translate(238, 128)">
+          <!-- P -->
+          <g class="portfolio-letter" style="--i: 0" data-cursor="interactive">
             <path
-              d="M0,-62 C11,-62 18,-56 22,-50 C29,-54 38,-51 43,-43 C48,-36 47,-27 42,-21 C50,-17 55,-9 55,0 C55,9 50,17 42,21 C47,27 48,36 43,43 C38,51 29,54 22,50 C18,56 11,62 0,62 C-11,62 -18,56 -22,50 C-29,54 -38,51 -43,43 C-48,36 -47,27 -42,21 C-50,17 -55,9 -55,0 C-55,-9 -50,-17 -42,-21 C-47,-27 -48,-36 -43,-43 C-38,-51 -29,-54 -22,-50 C-18,-56 -11,-62 0,-62 Z"
-              fill="#FF4A49"
-            />
-            <rect x="-15" y="-17" width="30" height="34" rx="7" fill="#0A0A0A"/>
-          </g>
-
-          <!-- r (Warm orange bold display serif) -->
-          <path
-            d="M312,86 H348 V103 C356,89 370,82 384,82 C390,82 396,84 400,86 L392,122 C387,120 382,119 376,119 C360,119 351,129 351,148 V192 H312 Z"
-            fill="#FFA500"
-          />
-
-          <!-- t (Bubbly rounded lavender purple) -->
-          <path
-            d="M422,42 C422,33 429,28 439,28 C449,28 456,33 456,42 V68 H478 C485,68 490,73 490,81 C490,89 485,94 478,94 H456 V148 C456,158 461,163 470,163 C476,163 481,161 486,159 C492,157 498,162 498,170 C498,178 492,184 483,187 C475,190 467,191 459,191 C433,191 422,177 422,151 V94 H410 C403,94 398,89 398,81 C398,73 403,68 410,68 H422 Z"
-            fill="#B79BFF"
-          />
-
-          <!-- f (Tall mint-cyan serif display) -->
-          <path
-            d="M522,74 V60 C522,32 541,18 571,18 C582,18 591,20 597,23 L592,50 C587,48 582,47 577,47 C565,47 560,53 560,64 V74 H588 V100 H560 V190 H522 V100 H504 V74 Z"
-            fill="#7AF2EC"
-          />
-
-          <!-- o (Tall slanted periwinkle blue oval) -->
-          <g transform="translate(636, 134) rotate(-6)">
-            <ellipse cx="0" cy="0" rx="44" ry="56" fill="#777AFF"/>
-            <ellipse cx="0" cy="0" rx="16" ry="29" fill="#0A0A0A"/>
-          </g>
-
-          <!-- l (Crisp neon lime green bar) -->
-          <rect x="698" y="24" width="32" height="168" rx="4" fill="#8BEF42"/>
-
-          <!-- i (Bright magenta-pink vertical + square-ish dot) -->
-          <rect x="752" y="24" width="31" height="28" rx="6" fill="#FF7CE5"/>
-          <rect x="752" y="68" width="31" height="124" rx="4" fill="#FF7CE5"/>
-
-          <!-- O (Huge chunky tilted warm-yellow O) -->
-          <g transform="translate(868, 114) rotate(-7)">
-            <path
-              d="M0,-84 C54,-84 86,-52 86,0 C86,52 54,84 0,84 C-54,84 -86,52 -86,0 C-86,-52 -54,-84 0,-84 Z
-                 M0,-36 C-22,-36 -34,-21 -34,0 C-34,21 -22,36 0,36 C22,36 34,21 34,0 C34,-21 22,-36 0,-36 Z"
-              fill="#FFD944"
+              d="M34,54 H122 C164,54 186,74 186,104 C186,134 162,154 120,154 H84 V206 H34 Z
+                 M84,90 V120 H116 C131,120 139,114 139,105 C139,95 131,90 116,90 Z"
+              fill="#FF8FE4"
               fill-rule="evenodd"
             />
+          </g>
+
+          <!-- o (Flower-shaped character — rotates on hover) -->
+          <g class="portfolio-letter portfolio-letter--flower" style="--i: 1" data-cursor="interactive">
+            <g transform="translate(238, 128)">
+              <path
+                d="M0,-62 C11,-62 18,-56 22,-50 C29,-54 38,-51 43,-43 C48,-36 47,-27 42,-21 C50,-17 55,-9 55,0 C55,9 50,17 42,21 C47,27 48,36 43,43 C38,51 29,54 22,50 C18,56 11,62 0,62 C-11,62 -18,56 -22,50 C-29,54 -38,51 -43,43 C-48,36 -47,27 -42,21 C-50,17 -55,9 -55,0 C-55,-9 -50,-17 -42,-21 C-47,-27 -48,-36 -43,-43 C-38,-51 -29,-54 -22,-50 C-18,-56 -11,-62 0,-62 Z"
+                fill="#FF4A49"
+              />
+              <rect x="-15" y="-17" width="30" height="34" rx="7" fill="#0A0A0A"/>
+            </g>
+          </g>
+
+          <!-- r -->
+          <g class="portfolio-letter" style="--i: 2" data-cursor="interactive">
+            <path
+              d="M312,86 H348 V103 C356,89 370,82 384,82 C390,82 396,84 400,86 L392,122 C387,120 382,119 376,119 C360,119 351,129 351,148 V192 H312 Z"
+              fill="#FFA500"
+            />
+          </g>
+
+          <!-- t -->
+          <g class="portfolio-letter" style="--i: 3" data-cursor="interactive">
+            <path
+              d="M422,42 C422,33 429,28 439,28 C449,28 456,33 456,42 V68 H478 C485,68 490,73 490,81 C490,89 485,94 478,94 H456 V148 C456,158 461,163 470,163 C476,163 481,161 486,159 C492,157 498,162 498,170 C498,178 492,184 483,187 C475,190 467,191 459,191 C433,191 422,177 422,151 V94 H410 C403,94 398,89 398,81 C398,73 403,68 410,68 H422 Z"
+              fill="#B79BFF"
+            />
+          </g>
+
+          <!-- f -->
+          <g class="portfolio-letter" style="--i: 4" data-cursor="interactive">
+            <path
+              d="M522,74 V60 C522,32 541,18 571,18 C582,18 591,20 597,23 L592,50 C587,48 582,47 577,47 C565,47 560,53 560,64 V74 H588 V100 H560 V190 H522 V100 H504 V74 Z"
+              fill="#7AF2EC"
+            />
+          </g>
+
+          <!-- o -->
+          <g class="portfolio-letter" style="--i: 5" data-cursor="interactive">
+            <g transform="translate(636, 134) rotate(-6)">
+              <ellipse cx="0" cy="0" rx="44" ry="56" fill="#777AFF"/>
+              <ellipse cx="0" cy="0" rx="16" ry="29" fill="#0A0A0A"/>
+            </g>
+          </g>
+
+          <!-- l -->
+          <g class="portfolio-letter" style="--i: 6" data-cursor="interactive">
+            <rect x="698" y="24" width="32" height="168" rx="4" fill="#8BEF42"/>
+          </g>
+
+          <!-- i -->
+          <g class="portfolio-letter" style="--i: 7" data-cursor="interactive">
+            <rect x="752" y="24" width="31" height="28" rx="6" fill="#FF7CE5"/>
+            <rect x="752" y="68" width="31" height="124" rx="4" fill="#FF7CE5"/>
+          </g>
+
+          <!-- O -->
+          <g class="portfolio-letter portfolio-letter--big-o" style="--i: 8" data-cursor="interactive">
+            <g transform="translate(868, 114) rotate(-7)">
+              <path
+                d="M0,-84 C54,-84 86,-52 86,0 C86,52 54,84 0,84 C-54,84 -86,52 -86,0 C-86,-52 -54,-84 0,-84 Z
+                   M0,-36 C-22,-36 -34,-21 -34,0 C-34,21 -22,36 0,36 C22,36 34,21 34,0 C34,-21 22,-36 0,-36 Z"
+                fill="#FFD944"
+                fill-rule="evenodd"
+              />
+            </g>
           </g>
         </svg>
 
@@ -115,7 +204,6 @@
           <div class="year-paper">
             <span class="year-text">2026</span>
           </div>
-          <!-- 8 vector bounding-box corner & edge handles -->
           <span class="bbox-handle bbox-handle--tl" aria-hidden="true"></span>
           <span class="bbox-handle bbox-handle--tc" aria-hidden="true"></span>
           <span class="bbox-handle bbox-handle--tr" aria-hidden="true"></span>
@@ -133,7 +221,350 @@
       </div>
     </section>
 
-    <!-- Bottom Frosted macOS Dock (Only Folders Are Clickable) -->
+    <!-- =====================================================================
+         DRAGGABLE DESKTOP APPLICATION WINDOWS (About Me, Photos, Videos)
+         ===================================================================== -->
+    <div class="desktop-windows" id="desktopWindows">
+      <!-- Window 1: About Me -->
+      <section
+        class="os-window"
+        id="win-about-me"
+        data-window="about-me"
+        role="dialog"
+        aria-label="About Me — Tirth Prajapati"
+        hidden
+      >
+        <div class="os-window__titlebar" data-drag-handle data-cursor="grab">
+          <div class="traffic-lights">
+            <button type="button" class="traffic-btn traffic-btn--close" data-action="close" data-cursor="interactive" aria-label="Close About Me window" title="Close">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 2.5L7.5 7.5M7.5 2.5L2.5 7.5"/></svg>
+            </button>
+            <button type="button" class="traffic-btn traffic-btn--min" data-action="minimize" data-cursor="interactive" aria-label="Minimize About Me window" title="Minimize">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5H8"/></svg>
+            </button>
+            <button type="button" class="traffic-btn traffic-btn--max" data-action="maximize" data-cursor="interactive" aria-label="Toggle size of About Me window" title="Expand">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2V8M2 5H8"/></svg>
+            </button>
+          </div>
+          <span class="os-window__title">Finder — About Me</span>
+          <a href="about-me.html" class="os-window__ext" data-cursor="interactive" title="Open full page">↗</a>
+        </div>
+
+        <div class="os-window__body">
+          <div class="about-spotlight about-spotlight--window">
+            <div class="about-spotlight__header">
+              <span class="window-hero__tag">TIRTH PRAJAPATI</span>
+              <h2 class="window-hero__title window-hero__title--serif">About Me</h2>
+            </div>
+
+            <div class="about-photo-wrap about-photo-wrap--sm">
+              <div class="about-photo-frame">
+                <img src="assets/tirth.webp" alt="Tirth Prajapati" width="800" height="1067">
+              </div>
+              <span class="about-year-pill">2026</span>
+            </div>
+
+            <div class="about-bio">
+              <h3 class="about-bio__heading">Tirth Prajapati · tirthfilms</h3>
+              <p class="about-bio__text">
+                I’m a visual storyteller, video editor, and mixed-media creator based in Vadodara. From atmospheric festival films and street travel edits in <strong>Premiere Pro</strong> &amp; <strong>After Effects</strong> to playful hand-drawn doodle photography from everyday train journeys in <strong>Photoshop</strong>, I love turning real-life moments into bold, memorable visual stories.
+              </p>
+            </div>
+
+            <div class="about-details-grid">
+              <article class="about-detail-card">
+                <span class="about-detail-card__label">Introduction</span>
+                <h4>Visual &amp; Motion Creator</h4>
+                <p>Crafting expressive edits, festival reels, and tactile collage artwork that blends nostalgia with clean modern pacing.</p>
+              </article>
+
+              <article class="about-detail-card">
+                <span class="about-detail-card__label">Education</span>
+                <h4>Design &amp; Technology</h4>
+                <p>Undergraduate student exploring the intersection of software, interactive web design, and digital filmmaking. <em>(Update with your exact degree/college anytime)</em></p>
+              </article>
+
+              <article class="about-detail-card">
+                <span class="about-detail-card__label">Interests</span>
+                <h4>Film, Transit &amp; Doodles</h4>
+                <p>Indian Railways storytelling, street photography, kinetic typography, and rhythmic sound-synced editing.</p>
+              </article>
+
+              <article class="about-detail-card">
+                <span class="about-detail-card__label">Background</span>
+                <h4>Vadodara · @tirthfilms</h4>
+                <p>Hands-on across Premiere Pro, After Effects, and Photoshop — building visual stories from raw footage to final cut.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Window 2: Photos -->
+      <section
+        class="os-window os-window--wide"
+        id="win-photos"
+        data-window="photos"
+        role="dialog"
+        aria-label="Photos — Tirth Prajapati"
+        hidden
+      >
+        <div class="os-window__titlebar" data-drag-handle data-cursor="grab">
+          <div class="traffic-lights">
+            <button type="button" class="traffic-btn traffic-btn--close" data-action="close" data-cursor="interactive" aria-label="Close Photos window" title="Close">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 2.5L7.5 7.5M7.5 2.5L2.5 7.5"/></svg>
+            </button>
+            <button type="button" class="traffic-btn traffic-btn--min" data-action="minimize" data-cursor="interactive" aria-label="Minimize Photos window" title="Minimize">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5H8"/></svg>
+            </button>
+            <button type="button" class="traffic-btn traffic-btn--max" data-action="maximize" data-cursor="interactive" aria-label="Toggle size of Photos window" title="Expand">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2V8M2 5H8"/></svg>
+            </button>
+          </div>
+          <span class="os-window__title">Finder — Photos (4)</span>
+          <a href="photos.html" class="os-window__ext" data-cursor="interactive" title="Open full page">↗</a>
+        </div>
+
+        <div class="os-window__body">
+          <div class="window-hero window-hero--compact">
+            <div>
+              <span class="window-hero__tag">TIRTH PRAJAPATI</span>
+              <h2 class="window-hero__title window-hero__title--serif">Photos</h2>
+              <p class="window-hero__desc">Mixed-media travel photography &amp; hand-drawn doodle art. Click any photo to zoom.</p>
+            </div>
+            <div class="tool-filter-bar tool-filter-bar--compact" role="group" aria-label="Filter photos">
+              <button type="button" class="tool-pill is-active" data-filter="all" data-scope="win-photos" data-cursor="interactive">All (4)</button>
+              <button type="button" class="tool-pill" data-filter="transit" data-scope="win-photos" data-cursor="interactive">Transit</button>
+              <button type="button" class="tool-pill" data-filter="street" data-scope="win-photos" data-cursor="interactive">Street</button>
+            </div>
+          </div>
+
+          <div class="media-grid media-grid--photos">
+            <article class="media-card" data-category="transit doodle">
+              <button
+                type="button"
+                class="media-card__frame media-card__frame--photo photo-zoom-btn"
+                data-full-src="assets/photos/photo1-coimbatore.webp"
+                data-full-title="Feel the Journey — Coimbatore Express"
+                data-full-desc="Mixed-media train photography pairing a vibrant red Indian Railways Coimbatore board with hand-drawn golden typography, stars, and swirls."
+                data-cursor="interactive"
+              >
+                <img src="assets/photos/photo1-coimbatore.webp" alt="Red Indian Railways Coimbatore coach board with yellow Feel the Journey typography" width="1080" height="1440">
+                <img class="collage-card__tool-badge" src="assets/ps.png" alt="Photoshop">
+              </button>
+              <div class="media-card__body">
+                <div class="collage-card__meta"><span>Train &amp; Typography</span><span>2026</span></div>
+                <h3 class="collage-card__title">Feel the Journey — Coimbatore Express</h3>
+                <p class="collage-card__desc">Bold crimson Coimbatore board layered with hand-drawn yellow swirls, stars, and expressive lettering.</p>
+              </div>
+            </article>
+
+            <article class="media-card" data-category="street doodle">
+              <button
+                type="button"
+                class="media-card__frame media-card__frame--photo photo-zoom-btn"
+                data-full-src="assets/photos/photo2-escalator.webp"
+                data-full-title="Escalator Flow — Line Art Overlay"
+                data-full-desc="Symmetrical teal-roofed station escalator perspective blended with a translucent white outline character and sweeping kinetic ribbons."
+                data-cursor="interactive"
+              >
+                <img src="assets/photos/photo2-escalator.webp" alt="Station escalator with translucent white line-art character and ribbon doodles" width="1080" height="1440">
+                <img class="collage-card__tool-badge" src="assets/ps.png" alt="Photoshop">
+              </button>
+              <div class="media-card__body">
+                <div class="collage-card__meta"><span>Street &amp; Line Art</span><span>2026</span></div>
+                <h3 class="collage-card__title">Escalator Flow — Line Art Overlay</h3>
+                <p class="collage-card__desc">Teal-lit escalator perspective layered with an outline character and sweeping white ribbon strokes.</p>
+              </div>
+            </article>
+
+            <article class="media-card" data-category="transit doodle">
+              <button
+                type="button"
+                class="media-card__frame media-card__frame--photo photo-zoom-btn"
+                data-full-src="assets/photos/photo3-window-monkey.webp"
+                data-full-title="Trackside Daydream — Window Companion"
+                data-full-desc="Golden-hour view looking past barred train windows onto railway tracks, accented with a playful sketched monkey wearing yellow shades."
+                data-cursor="interactive"
+              >
+                <img src="assets/photos/photo3-window-monkey.webp" alt="Train window view overlooking tracks with hand-drawn monkey in yellow sunglasses" width="1080" height="1440">
+                <img class="collage-card__tool-badge" src="assets/ps.png" alt="Photoshop">
+              </button>
+              <div class="media-card__body">
+                <div class="collage-card__meta"><span>Train Window</span><span>2026</span></div>
+                <h3 class="collage-card__title">Trackside Daydream — Window Companion</h3>
+                <p class="collage-card__desc">Sunlit train window frame brought to life with a playful outlined monkey wearing yellow shades.</p>
+              </div>
+            </article>
+
+            <article class="media-card" data-category="transit doodle">
+              <button
+                type="button"
+                class="media-card__frame media-card__frame--photo photo-zoom-btn"
+                data-full-src="assets/photos/photo4-baymax-berth.webp"
+                data-full-title="Midnight Sleeper — Baymax on Berth"
+                data-full-desc="Inside an Indian Railways sleeper compartment under the glowing blue cabin light, illustrated with Baymax fast asleep on the upper berth."
+                data-cursor="interactive"
+              >
+                <img src="assets/photos/photo4-baymax-berth.webp" alt="Blue train sleeper compartment with illustrated Baymax sleeping on the berth" width="1080" height="1440">
+                <img class="collage-card__tool-badge" src="assets/ps.png" alt="Photoshop">
+              </button>
+              <div class="media-card__body">
+                <div class="collage-card__meta"><span>Sleeper Cabin</span><span>2026</span></div>
+                <h3 class="collage-card__title">Midnight Sleeper — Baymax on Berth</h3>
+                <p class="collage-card__desc">Blue sleeper coach scene featuring a cozy hand-drawn Baymax sleeping beside travel bags.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Window 3: Videos -->
+      <section
+        class="os-window os-window--wide"
+        id="win-videos"
+        data-window="videos"
+        role="dialog"
+        aria-label="Videos — Tirth Prajapati"
+        hidden
+      >
+        <div class="os-window__titlebar" data-drag-handle data-cursor="grab">
+          <div class="traffic-lights">
+            <button type="button" class="traffic-btn traffic-btn--close" data-action="close" data-cursor="interactive" aria-label="Close Videos window" title="Close">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 2.5L7.5 7.5M7.5 2.5L2.5 7.5"/></svg>
+            </button>
+            <button type="button" class="traffic-btn traffic-btn--min" data-action="minimize" data-cursor="interactive" aria-label="Minimize Videos window" title="Minimize">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5H8"/></svg>
+            </button>
+            <button type="button" class="traffic-btn traffic-btn--max" data-action="maximize" data-cursor="interactive" aria-label="Toggle size of Videos window" title="Expand">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2V8M2 5H8"/></svg>
+            </button>
+          </div>
+          <span class="os-window__title">Finder — Videos (6)</span>
+          <a href="videos.html" class="os-window__ext" data-cursor="interactive" title="Open full page">↗</a>
+        </div>
+
+        <div class="os-window__body">
+          <div class="window-hero window-hero--compact">
+            <div>
+              <span class="window-hero__tag">TIRTH PRAJAPATI</span>
+              <h2 class="window-hero__title window-hero__title--serif">Videos</h2>
+              <p class="window-hero__desc">Films, travel edits, and festival reels by <strong>tirthfilms</strong>.</p>
+            </div>
+            <div class="tool-filter-bar tool-filter-bar--compact" role="group" aria-label="Filter videos">
+              <button type="button" class="tool-pill is-active" data-filter="all" data-scope="win-videos" data-cursor="interactive">All (6)</button>
+              <button type="button" class="tool-pill" data-filter="widescreen" data-scope="win-videos" data-cursor="interactive">Widescreen</button>
+              <button type="button" class="tool-pill" data-filter="reels" data-scope="win-videos" data-cursor="interactive">Reels</button>
+              <button type="button" class="tool-pill" data-filter="premiere" data-scope="win-videos" data-cursor="interactive"><img src="assets/pr.png" alt="">Pr</button>
+              <button type="button" class="tool-pill" data-filter="after-effects" data-scope="win-videos" data-cursor="interactive"><img src="assets/ae.png" alt="">Ae</button>
+            </div>
+          </div>
+
+          <div class="video-section">
+            <div class="video-section__header">
+              <h3 class="video-section__title">Widescreen Films</h3>
+              <span class="video-section__count">3 films · 16:9</span>
+            </div>
+            <div class="video-row video-row--wide">
+              <article class="media-card" data-category="widescreen premiere">
+                <div class="media-card__frame media-card__frame--wide">
+                  <video controls playsinline preload="none" poster="assets/videos/poster3.jpg" src="assets/videos/video3.mp4"></video>
+                  <img class="collage-card__tool-badge" src="assets/pr.png" alt="Premiere Pro">
+                </div>
+                <div class="media-card__body">
+                  <div class="collage-card__meta"><span>Premiere Pro</span><span class="video-duration">0:25</span></div>
+                  <h4 class="collage-card__title">Aarti &amp; Incense — Backlit Silhouette</h4>
+                  <p class="collage-card__desc">Backlit silhouette film with rising incense smoke, warm rim light, and calm devotional pacing.</p>
+                </div>
+              </article>
+
+              <article class="media-card" data-category="widescreen after-effects">
+                <div class="media-card__frame media-card__frame--wide">
+                  <video controls playsinline preload="none" poster="assets/videos/poster4.jpg" src="assets/videos/video4.mp4"></video>
+                  <img class="collage-card__tool-badge" src="assets/ae.png" alt="After Effects">
+                </div>
+                <div class="media-card__body">
+                  <div class="collage-card__meta"><span>After Effects</span><span class="video-duration">0:14</span></div>
+                  <h4 class="collage-card__title">Cruising Around in Vadodara</h4>
+                  <p class="collage-card__desc">Street-level travel edit past Lukshmi Vilas Palace with bold red kinetic typography.</p>
+                </div>
+              </article>
+
+              <article class="media-card" data-category="widescreen premiere">
+                <div class="media-card__frame media-card__frame--wide">
+                  <video controls playsinline preload="none" poster="assets/videos/poster5.jpg" src="assets/videos/video5.mp4"></video>
+                  <img class="collage-card__tool-badge" src="assets/pr.png" alt="Premiere Pro">
+                </div>
+                <div class="media-card__body">
+                  <div class="collage-card__meta"><span>Premiere Pro</span><span class="video-duration">0:10</span></div>
+                  <h4 class="collage-card__title">Ganesh Utsav — Smoke &amp; Crowd</h4>
+                  <p class="collage-card__desc">High-contrast monochrome procession edit highlighting Ganesh murti through smoke plumes.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="video-section">
+            <div class="video-section__header">
+              <h3 class="video-section__title">Vertical Reels</h3>
+              <span class="video-section__count">3 reels · 9:16</span>
+            </div>
+            <div class="video-row video-row--reels">
+              <article class="media-card" data-category="reels premiere">
+                <div class="media-card__frame media-card__frame--reel">
+                  <video controls playsinline preload="none" poster="assets/videos/poster1.jpg" src="assets/videos/video1.mp4"></video>
+                  <img class="collage-card__tool-badge" src="assets/pr.png" alt="Premiere Pro">
+                </div>
+                <div class="media-card__body">
+                  <div class="collage-card__meta"><span>Premiere Pro</span><span class="video-duration">0:17</span></div>
+                  <h4 class="collage-card__title">Ganpati Bappa — Selective Color</h4>
+                  <p class="collage-card__desc">Monochrome-to-color transitions with focus on Bappa’s blessing hand ("श्री") and shutter drag.</p>
+                </div>
+              </article>
+
+              <article class="media-card" data-category="reels after-effects">
+                <div class="media-card__frame media-card__frame--reel">
+                  <video controls playsinline preload="none" poster="assets/videos/poster2.jpg" src="assets/videos/video2.mp4"></video>
+                  <img class="collage-card__tool-badge" src="assets/ae.png" alt="After Effects">
+                </div>
+                <div class="media-card__body">
+                  <div class="collage-card__meta"><span>After Effects</span><span class="video-duration">0:33</span></div>
+                  <h4 class="collage-card__title">Navratri — "Get Ready, She’s Coming"</h4>
+                  <p class="collage-card__desc">Teaser reel showcasing Maa Durga’s sculpted murti with vertical typography and handheld depth.</p>
+                </div>
+              </article>
+
+              <article class="media-card" data-category="reels premiere">
+                <div class="media-card__frame media-card__frame--reel">
+                  <video controls playsinline preload="none" poster="assets/videos/poster6.jpg" src="assets/videos/video6.mp4"></video>
+                  <img class="collage-card__tool-badge" src="assets/pr.png" alt="Premiere Pro">
+                </div>
+                <div class="media-card__body">
+                  <div class="collage-card__meta"><span>Premiere Pro</span><span class="video-duration">0:31</span></div>
+                  <h4 class="collage-card__title">Shree Ganesha — Grand Arch Reveal</h4>
+                  <p class="collage-card__desc">Selective crimson-gold monochrome building into a smoke-filled archway reveal.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Photo Lightbox Modal (Shared for Photos Window) -->
+    <div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="photo-lightbox__backdrop" data-close-lightbox></div>
+      <div class="photo-lightbox__dialog">
+        <button type="button" class="photo-lightbox__close" data-close-lightbox data-cursor="interactive" aria-label="Close full view">✕</button>
+        <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+        <div class="photo-lightbox__caption">
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDesc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Frosted macOS Dock (Wave Magnification + Tooltips on Every Icon) -->
     <svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="fdBack" x1="0" y1="0" x2="0" y2="1">
@@ -150,73 +581,123 @@
           <rect x="0" y="33" width="230" height="151" rx="16" ry="16" fill="url(#fdFront)"/>
           <rect x="1" y="33.5" width="228" height="5" rx="4" fill="#82CAFF" opacity="0.55"/>
         </symbol>
+        <clipPath id="genieClip-about-me" clipPathUnits="objectBoundingBox">
+          <path d="M0 0 C0 0.48, 0 0.52, 0 1 L1 1 C1 0.52, 1 0.48, 1 0 Z"/>
+        </clipPath>
+        <clipPath id="genieClip-photos" clipPathUnits="objectBoundingBox">
+          <path d="M0 0 C0 0.48, 0 0.52, 0 1 L1 1 C1 0.52, 1 0.48, 1 0 Z"/>
+        </clipPath>
+        <clipPath id="genieClip-videos" clipPathUnits="objectBoundingBox">
+          <path d="M0 0 C0 0.48, 0 0.52, 0 1 L1 1 C1 0.52, 1 0.48, 1 0 Z"/>
+        </clipPath>
       </defs>
     </svg>
 
     <nav class="macos-dock-wrap" aria-label="Portfolio application dock">
-      <div class="macos-dock">
-        <div class="dock-item">
+      <div class="macos-dock" id="macosDock">
+        <div class="dock-item" data-tooltip="Finder" tabindex="0">
+          <span class="dock-item__tooltip" aria-hidden="true">Finder</span>
           <img src="assets/finder.png" alt="Finder" width="128" height="128">
         </div>
 
-        <div class="dock-item">
+        <div class="dock-item" data-tooltip="Safari" tabindex="0">
+          <span class="dock-item__tooltip" aria-hidden="true">Safari</span>
           <img src="assets/safari.png" alt="Safari" width="128" height="128">
         </div>
 
-        <a href="about-me.html" class="dock-item dock-item--folder" data-tooltip="About Me" data-cursor="interactive" aria-label="Open About Me folder">
+        <a
+          href="about-me.html"
+          class="dock-item dock-item--folder"
+          data-window-trigger="about-me"
+          data-tooltip="About Me"
+          data-cursor="interactive"
+          aria-label="Open About Me window"
+        >
           <span class="dock-item__tooltip" aria-hidden="true">About Me</span>
           <span class="first-day-folder" aria-hidden="true">
             <svg viewBox="0 0 230 184"><use href="#mac-blue-folder"/></svg>
             <span class="first-day-folder__label">About Me</span>
           </span>
+          <span class="dock-item__dot" aria-hidden="true"></span>
         </a>
 
-        <a href="photos.html" class="dock-item dock-item--folder" data-tooltip="Photos" data-cursor="interactive" aria-label="Open Photos folder">
+        <a
+          href="photos.html"
+          class="dock-item dock-item--folder"
+          data-window-trigger="photos"
+          data-tooltip="Photos"
+          data-cursor="interactive"
+          aria-label="Open Photos window"
+        >
           <span class="dock-item__tooltip" aria-hidden="true">Photos</span>
           <span class="first-day-folder" aria-hidden="true">
             <svg viewBox="0 0 230 184"><use href="#mac-blue-folder"/></svg>
             <span class="first-day-folder__label">Photos</span>
           </span>
+          <span class="dock-item__dot" aria-hidden="true"></span>
         </a>
 
-        <a href="videos.html" class="dock-item dock-item--folder" data-tooltip="Videos" data-cursor="interactive" aria-label="Open Videos folder">
+        <a
+          href="videos.html"
+          class="dock-item dock-item--folder"
+          data-window-trigger="videos"
+          data-tooltip="Videos"
+          data-cursor="interactive"
+          aria-label="Open Videos window"
+        >
           <span class="dock-item__tooltip" aria-hidden="true">Videos</span>
           <span class="first-day-folder" aria-hidden="true">
             <svg viewBox="0 0 230 184"><use href="#mac-blue-folder"/></svg>
             <span class="first-day-folder__label">Videos</span>
           </span>
+          <span class="dock-item__dot" aria-hidden="true"></span>
         </a>
 
-        <a href="https://www.instagram.com/tirthfilms/" target="_blank" rel="noopener noreferrer" class="dock-item" data-tooltip="@tirthfilms" data-cursor="interactive" aria-label="Open Tirthfilms Instagram">
-          <span class="dock-item__tooltip" aria-hidden="true">@tirthfilms</span>
+        <a
+          href="https://www.instagram.com/tirthfilms/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="dock-item"
+          data-tooltip="Instagram · @tirthfilms"
+          data-cursor="interactive"
+          aria-label="Open Tirthfilms Instagram"
+        >
+          <span class="dock-item__tooltip" aria-hidden="true">Instagram · @tirthfilms</span>
           <img src="assets/instagram.png" alt="Instagram @tirthfilms" width="128" height="128">
         </a>
 
-        <div class="dock-item">
+        <div class="dock-item" data-tooltip="Premiere Pro" tabindex="0">
+          <span class="dock-item__tooltip" aria-hidden="true">Premiere Pro</span>
           <img src="assets/pr.png" alt="Adobe Premiere Pro" width="128" height="128">
         </div>
 
-        <div class="dock-item">
+        <div class="dock-item" data-tooltip="After Effects" tabindex="0">
+          <span class="dock-item__tooltip" aria-hidden="true">After Effects</span>
           <img src="assets/ae.png" alt="Adobe After Effects" width="128" height="128">
         </div>
 
-        <div class="dock-item">
+        <div class="dock-item" data-tooltip="Photoshop" tabindex="0">
+          <span class="dock-item__tooltip" aria-hidden="true">Photoshop</span>
           <img src="assets/ps.png" alt="Adobe Photoshop" width="128" height="128">
         </div>
 
-        <div class="dock-item dock-item--trash">
+        <div class="dock-item dock-item--trash" data-tooltip="Bin" tabindex="0">
+          <span class="dock-item__tooltip" aria-hidden="true">Bin</span>
           <img src="assets/trash.png" alt="Bin" width="128" height="128">
         </div>
       </div>
     </nav>
   </main>
 
-  <!-- Custom Dual Cursors: Black/White Arrow + Retro Gloved Hand -->
+  <!-- Custom Cursor System: Arrow, Gloved Hand, Grab & Grabbing -->
   <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <!-- Default Arrow -->
     <svg class="custom-cursor__svg custom-cursor__arrow" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M4 2 L35 27 L21.5 28.8 L28.5 43.2 L20.2 46.5 L13.2 32.1 L4 39.5 Z" fill="#FFFFFF"/>
       <path d="M7.6 8.8 L27.6 25 L17.6 26.4 L24.1 40.2 L20.9 41.6 L14.4 27.8 L7.6 33.4 Z" fill="#080808"/>
     </svg>
+
+    <!-- Clickable Hover: Retro Gloved Hand -->
     <svg class="custom-cursor__svg custom-cursor__hand" viewBox="0 0 64 70" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M22 4 C26.5 4 29 7.2 29 12.5 V25.5 C31.2 23.2 34.5 22.8 37 24.5 C38.5 25.5 39.4 27.2 39.7 29.2 C42 26.8 45.4 26.4 48 28.2 C49.6 29.3 50.6 31.2 50.8 33.4 C53 31.6 56 32 58 34 C59.6 35.6 60 38.2 60 42.5 C60 51.5 55.5 59.2 51.5 63.8 C51 64.5 51.5 66 52 66.8 H41.5 C39.5 66.8 38.4 62.4 36.2 62.4 C34 62.4 32.8 66.8 30.8 66.8 H20.2 C19.4 64.4 17.5 60.5 14 56.2 C9.4 50.5 5.2 43.2 4.6 36.2 C4.1 30.8 8.2 26.8 13 27.5 C16.2 28 18.8 30.5 20.5 33.4 V12.5 C20.5 7.2 17.5 4 22 4 Z"
@@ -227,6 +708,31 @@
         stroke-linejoin="round"
       />
       <path d="M31.5 42 V55 M39.5 42 V55 M47.5 42 V55" stroke="#080808" stroke-width="3.8" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Draggable Titlebar Hover: Open Grab Hand -->
+    <svg class="custom-cursor__svg custom-cursor__grab" viewBox="0 0 64 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M17 30 V16 C17 12.5 23 12.5 23 16 V28 V10 C23 6.5 29.5 6.5 29.5 10 V27 V9 C29.5 5.5 36 5.5 36 9 V27 V14 C36 10.5 42 10.5 42 14 V32 C44.5 28.5 50 28 52.5 31 C55 34 54 39 50.5 45 C47.5 50.5 44.5 57.5 43.5 62 H20 C18.5 57 14 51 11 45.5 C8.5 40.8 9.5 33.5 13 31.5 C15 30.3 16.5 30.2 17 30 Z"
+        fill="#FFFFFF"
+        stroke="#080808"
+        stroke-width="4.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <!-- Actively Dragging: Closed Grabbing Fist -->
+    <svg class="custom-cursor__svg custom-cursor__grabbing" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M14 28 C14 22 21 20 23 24 C23 19 30 18 32 23 C33 18 40 18 41 23 C43 20 49 22 49 27 V39 C49 47 45 53 42 58 H21 C18 53 14 47 11 41 C9 37 11 31 14 31 Z"
+        fill="#FFFFFF"
+        stroke="#080808"
+        stroke-width="4.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path d="M23 24 V31 M32 23 V31 M41 23 V31" stroke="#080808" stroke-width="3.6" stroke-linecap="round"/>
     </svg>
   </div>
 
