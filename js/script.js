@@ -9,8 +9,9 @@
 (() => {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isReducedMotion = () => reducedMotionQuery.matches;
+  const anyFinePointerQuery = window.matchMedia('(any-hover: hover), (any-pointer: fine), (pointer: fine)');
 
   /* ------------------------------------------------------------------------
      1. Smooth Page Entrance & Non-Window Link Transitions
@@ -50,7 +51,7 @@
 
     const url = new URL(href, window.location.href);
     if (url.origin !== window.location.origin) return;
-    if (prefersReducedMotion) return;
+    if (isReducedMotion()) return;
 
     event.preventDefault();
     document.body.classList.add('is-leaving');
@@ -67,6 +68,7 @@
   const dockItems = macosDock ? [...macosDock.querySelectorAll('.dock-item')] : [];
 
   let isDesktopPointer = false;
+  let lastInputWasTouch = false;
   let rafId = null;
   let hasMoved = false;
 
@@ -76,12 +78,16 @@
   let currentX = -100;
   let currentY = -100;
 
-  // Cached dock geometry (prevents layout thrashing inside rAF)
+  // Cached dock geometry in CSS pixels (refreshed automatically on zoom/resize/font load)
   let dockMouseX = null;
+  let isHoveringDock = false;
+  let dockBounds = null;
+  let dockItemHeight = 60;
   let dockBaseCenters = dockItems.map(() => 0);
   let dockBaseWidths = dockItems.map(() => 64);
   let dockBaseWidth = 640;
   let dockStep = 76;
+  let dockIsSingleRow = true;
   const dockScales = dockItems.map(() => 1);
   const dockLifts = dockItems.map(() => 0);
   const dockTxs = dockItems.map(() => 0);
@@ -91,15 +97,24 @@
   function measureDockCenters() {
     if (!dockItems.length || !macosDock) return;
     const dockRect = macosDock.getBoundingClientRect();
+    dockBounds = dockRect;
     dockBaseWidth = dockRect.width || 640;
-    dockBaseCenters = dockItems.map((item) => {
-      const rect = item.getBoundingClientRect();
-      return rect.left + rect.width * 0.5;
-    });
-    dockBaseWidths = dockItems.map((item) => item.getBoundingClientRect().width || 64);
-    if (dockBaseCenters.length > 1) {
-      dockStep = (dockBaseCenters[dockBaseCenters.length - 1] - dockBaseCenters[0]) / (dockBaseCenters.length - 1);
+
+    const rects = dockItems.map((item) => item.getBoundingClientRect());
+    dockBaseCenters = rects.map((r) => r.left + r.width * 0.5);
+    dockBaseWidths = rects.map((r) => r.width || 64);
+    dockItemHeight = rects[0]?.height || 60;
+
+    if (rects.length > 1) {
+      dockIsSingleRow = Math.abs(rects[rects.length - 1].top - rects[0].top) < 8;
+      if (dockIsSingleRow) {
+        dockStep = Math.max(40, (dockBaseCenters[dockBaseCenters.length - 1] - dockBaseCenters[0]) / (dockBaseCenters.length - 1));
+      }
     }
+  }
+
+  function canMagnifyDock() {
+    return dockItems.length > 0 && dockIsSingleRow && !lastInputWasTouch && window.innerWidth >= 600;
   }
 
   const HOTSPOTS = {
@@ -136,9 +151,28 @@
     cursorEl.classList.add('is-visible');
   }
 
+  function resetDockStyles() {
+    dockMouseX = null;
+    isHoveringDock = false;
+    dockBgScaleX = 1;
+    if (macosDock) macosDock.style.removeProperty('--dock-bg-sx');
+    dockItems.forEach((item, idx) => {
+      dockScales[idx] = 1;
+      dockLifts[idx] = 0;
+      dockTxs[idx] = 0;
+      dockAtRest[idx] = true;
+      item.classList.remove('is-dock-hovered');
+      item.style.removeProperty('--dock-scale');
+      item.style.removeProperty('--dock-lift');
+      item.style.removeProperty('--dock-tx');
+      item.style.removeProperty('--dock-z');
+    });
+  }
+
   function tickFrame() {
     let needsMore = false;
-    const ease = prefersReducedMotion ? 1 : 0.42;
+    const reduced = isReducedMotion();
+    const ease = reduced ? 1 : 0.42;
 
     // 1. Custom Cursor
     if (cursorEl && isDesktopPointer && hasMoved) {
@@ -154,11 +188,12 @@
     }
 
     // 2. Authentic macOS Dock Distance Magnification + Zero-Overlap Spread
-    if (dockItems.length && isDesktopPointer && !prefersReducedMotion) {
-      const sigma = Math.max(74, dockStep * 1.06);
-      const maxBoost = 0.92; // Hovered ~1.92x, immediate neighbors ~1.5x–1.59x
-      const maxLift = 10;
-      const lerpRate = dockMouseX !== null ? 0.52 : 0.36;
+    if (canMagnifyDock()) {
+      if (!dockBounds || !dockBaseWidth) measureDockCenters();
+      const sigma = Math.max(64, dockStep * 1.06);
+      const maxBoost = reduced ? 0.55 : 0.92; // Hovered ~1.92x, neighbors ~1.5x-1.59x
+      const maxLift = reduced ? 0 : 10;
+      const lerpRate = reduced ? 1 : (dockMouseX !== null ? 0.52 : 0.36);
 
       let closestIdx = -1;
       let minDist = Infinity;
@@ -284,51 +319,46 @@
   }
 
   function canUseDesktopFeatures() {
-    return finePointerQuery.matches && window.innerWidth >= 768;
+    return !lastInputWasTouch && window.innerWidth >= 600 && (anyFinePointerQuery.matches || hasMoved);
   }
 
   function syncDesktopMode() {
+    measureDockCenters();
     isDesktopPointer = canUseDesktopFeatures();
     if (isDesktopPointer && cursorEl) {
       document.documentElement.classList.add('has-custom-cursor');
       placeDefaultHomepageCursor();
-      measureDockCenters();
     } else {
       document.documentElement.classList.remove('has-custom-cursor');
       if (cursorEl) cursorEl.classList.remove('is-visible', 'is-hovering', 'is-grab', 'is-grabbing', 'is-pressed');
-      dockMouseX = null;
-      dockBgScaleX = 1;
-      if (macosDock) macosDock.style.removeProperty('--dock-bg-sx');
-      dockItems.forEach((item, idx) => {
-        dockScales[idx] = 1;
-        dockLifts[idx] = 0;
-        dockTxs[idx] = 0;
-        dockAtRest[idx] = true;
-        item.classList.remove('is-dock-hovered');
-        item.style.removeProperty('--dock-scale');
-        item.style.removeProperty('--dock-lift');
-        item.style.removeProperty('--dock-tx');
-        item.style.removeProperty('--dock-z');
-      });
+    }
+    if (!canMagnifyDock()) {
+      resetDockStyles();
     }
   }
 
   syncDesktopMode();
+  requestAnimationFrame(measureDockCenters);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measureDockCenters);
+  }
   window.addEventListener('resize', () => {
     syncDesktopMode();
     if (isDesktopPointer && !hasMoved) placeDefaultHomepageCursor();
   });
-  if (typeof finePointerQuery.addEventListener === 'function') {
-    finePointerQuery.addEventListener('change', syncDesktopMode);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', measureDockCenters);
   }
-  window.addEventListener('touchstart', () => {
-    isDesktopPointer = false;
-    document.documentElement.classList.remove('has-custom-cursor');
-    if (cursorEl) cursorEl.classList.remove('is-visible', 'is-hovering', 'is-grab', 'is-grabbing', 'is-pressed');
-  }, { passive: true });
+  if (typeof ResizeObserver !== 'undefined' && macosDock) {
+    const dockObserver = new ResizeObserver(measureDockCenters);
+    dockObserver.observe(macosDock);
+  }
+  if (typeof anyFinePointerQuery.addEventListener === 'function') {
+    anyFinePointerQuery.addEventListener('change', syncDesktopMode);
+  }
 
   function updateCursorHoverState(target) {
-    if (!cursorEl || !isDesktopPointer) return;
+    if (!cursorEl || !isDesktopPointer || !target) return;
     if (cursorEl.classList.contains('is-grabbing')) return;
 
     const interactive = target.closest('a, button, .portfolio-letter, [data-cursor="interactive"]');
@@ -338,58 +368,131 @@
     cursorEl.classList.toggle('is-grab', Boolean(dragBar));
   }
 
-  document.addEventListener('mousemove', (event) => {
-    if (!isDesktopPointer) return;
+  function isPointerInsideDockZone(clientX, clientY, target) {
+    if (!macosDock || !dockBounds) return false;
+    if (target && target.closest && target.closest('#macosDock')) return true;
+    if (!isHoveringDock) return false;
+    // Keep tracking while cursor moves across the upper enlarged portion of magnified icons
+    const headroom = Math.max(58, dockItemHeight * 1.15);
+    const padX = Math.max(24, dockBaseWidth * 0.08);
+    return (
+      clientX >= dockBounds.left - padX &&
+      clientX <= dockBounds.right + padX &&
+      clientY >= dockBounds.top - headroom &&
+      clientY <= dockBounds.bottom + 14
+    );
+  }
+
+  function handlePointerMove(clientX, clientY, target, pointerType) {
+    if (pointerType === 'touch') {
+      lastInputWasTouch = true;
+      syncDesktopMode();
+      return;
+    }
+
+    if (lastInputWasTouch) {
+      lastInputWasTouch = false;
+      syncDesktopMode();
+    }
+
+    if (!isDesktopPointer && window.innerWidth >= 600) {
+      hasMoved = true;
+      syncDesktopMode();
+    }
 
     if (!hasMoved) {
       hasMoved = true;
-      currentX = event.clientX;
-      currentY = event.clientY;
+      currentX = clientX;
+      currentY = clientY;
     }
 
-    targetX = event.clientX;
-    targetY = event.clientY;
+    targetX = clientX;
+    targetY = clientY;
 
-    if (cursorEl) {
+    if (isDesktopPointer && cursorEl) {
       cursorEl.classList.add('is-visible');
-      updateCursorHoverState(event.target);
+      updateCursorHoverState(target);
     }
 
-    if (macosDock && dockMouseX !== null && !event.target.closest('#macosDock')) {
-      dockMouseX = null;
+    if (canMagnifyDock()) {
+      const insideDock = isPointerInsideDockZone(clientX, clientY, target);
+      if (insideDock) {
+        if (!isHoveringDock) measureDockCenters();
+        isHoveringDock = true;
+        dockMouseX = clientX;
+      } else if (isHoveringDock || dockMouseX !== null) {
+        isHoveringDock = false;
+        dockMouseX = null;
+      }
     }
 
     scheduleFrame();
-  });
+  }
 
-  document.addEventListener('mouseleave', () => {
+  function handlePointerLeaveViewport() {
     if (cursorEl) cursorEl.classList.remove('is-visible', 'is-hovering', 'is-grab', 'is-grabbing', 'is-pressed');
+    isHoveringDock = false;
     dockMouseX = null;
     scheduleFrame();
-  });
-
-  document.addEventListener('mousedown', () => {
-    if (cursorEl && isDesktopPointer) cursorEl.classList.add('is-pressed');
-  });
-
-  document.addEventListener('mouseup', () => {
-    if (cursorEl && isDesktopPointer) cursorEl.classList.remove('is-pressed');
-  });
-
-  if (macosDock) {
-    macosDock.addEventListener('mouseenter', () => {
-      if (isDesktopPointer) measureDockCenters();
-    });
-    macosDock.addEventListener('mousemove', (event) => {
-      if (!isDesktopPointer) return;
-      dockMouseX = event.clientX;
-      scheduleFrame();
-    });
-    macosDock.addEventListener('mouseleave', () => {
-      dockMouseX = null;
-      scheduleFrame();
-    });
   }
+
+  if (window.PointerEvent) {
+    document.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') {
+        lastInputWasTouch = true;
+        syncDesktopMode();
+        return;
+      }
+      if (lastInputWasTouch) {
+        lastInputWasTouch = false;
+        syncDesktopMode();
+      }
+      if (cursorEl && isDesktopPointer) cursorEl.classList.add('is-pressed');
+    }, { passive: true });
+
+    document.addEventListener('pointermove', (event) => {
+      handlePointerMove(event.clientX, event.clientY, event.target, event.pointerType || 'mouse');
+    }, { passive: true });
+
+    document.addEventListener('pointerup', () => {
+      if (cursorEl && isDesktopPointer) cursorEl.classList.remove('is-pressed');
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', handlePointerLeaveViewport);
+
+    if (macosDock) {
+      macosDock.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch') return;
+        measureDockCenters();
+        if (canMagnifyDock()) {
+          isHoveringDock = true;
+          dockMouseX = event.clientX;
+          scheduleFrame();
+        }
+      });
+      macosDock.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'touch') return;
+        if (!isPointerInsideDockZone(event.clientX, event.clientY, null)) {
+          isHoveringDock = false;
+          dockMouseX = null;
+          scheduleFrame();
+        }
+      });
+    }
+  } else {
+    document.addEventListener('mousemove', (event) => {
+      handlePointerMove(event.clientX, event.clientY, event.target, 'mouse');
+    }, { passive: true });
+    document.addEventListener('mousedown', () => {
+      if (cursorEl && isDesktopPointer) cursorEl.classList.add('is-pressed');
+    });
+    document.addEventListener('mouseup', () => {
+      if (cursorEl && isDesktopPointer) cursorEl.classList.remove('is-pressed');
+    });
+    document.addEventListener('mouseleave', handlePointerLeaveViewport);
+  }
+
+  window.addEventListener('blur', handlePointerLeaveViewport);
 
   /* ------------------------------------------------------------------------
      3. Draggable, Minimizable, Boundary-Clamped Desktop Windows
@@ -511,7 +614,7 @@
   }
 
   function bounceDockItem(item) {
-    if (!item || prefersReducedMotion) return;
+    if (!item || isReducedMotion()) return;
     const prev = bounceTimers.get(item);
     if (prev) window.clearTimeout(prev);
     item.classList.remove('is-launching');
@@ -621,7 +724,7 @@
     destX = Math.round(clamped.x);
     destY = Math.round(clamped.y);
 
-    if (!needsLaunch || prefersReducedMotion) {
+    if (!needsLaunch || isReducedMotion()) {
       winEl.classList.remove('is-staging');
       setWindowPos(winEl, destX, destY, 1);
       return;
@@ -660,7 +763,7 @@
     const trigger = getDockTrigger(name);
     if (trigger) trigger.classList.remove('is-open', 'is-minimized');
 
-    if (prefersReducedMotion) {
+    if (isReducedMotion()) {
       winEl.hidden = true;
       winEl.classList.remove('is-closing', 'is-staging');
       return;
@@ -693,7 +796,7 @@
       trigger.classList.add('is-minimized');
     }
 
-    if (prefersReducedMotion) {
+    if (isReducedMotion()) {
       winEl.classList.add('is-minimized');
       winEl.hidden = true;
       return;
@@ -848,7 +951,7 @@
   if (toastEl) {
     const showTimer = window.setTimeout(() => {
       toastEl.classList.add('is-visible');
-    }, prefersReducedMotion ? 100 : 750);
+    }, isReducedMotion() ? 100 : 750);
 
     const hideTimer = window.setTimeout(() => {
       toastEl.classList.remove('is-visible');

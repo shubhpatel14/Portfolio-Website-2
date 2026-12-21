@@ -175,7 +175,7 @@ html.has-custom-cursor * {
   transform: scale(0.88);
 }
 
-@media (hover: none), (pointer: coarse), (max-width: 767px) {
+@media (max-width: 599px) {
   .custom-cursor {
     display: none !important;
   }
@@ -752,7 +752,8 @@ html.has-custom-cursor * {
   transform-origin: bottom center;
   transform: translate3d(var(--dock-tx, 0px), var(--dock-lift, 0px), 0) scale(var(--dock-scale, 1));
   will-change: transform;
-  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .dock-item > img {
@@ -1100,13 +1101,13 @@ html.has-custom-cursor * {
 /* ==========================================================================
    TABLET & MOBILE RESPONSIVE LAYOUTS
    ========================================================================== */
-@media (max-width: 1023px) and (min-width: 768px) {
+@media (max-width: 1023px) and (min-width: 600px) {
   .bliss-desktop {
     --u: min(1.08cqw, 1.38cqh);
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 599px) {
   .bliss-desktop {
     height: auto;
     min-height: 100dvh;
